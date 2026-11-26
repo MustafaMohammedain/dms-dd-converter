@@ -1,0 +1,12 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Windows clutter
+Thumbs.db
+desktop.ini
+
+# Temporary and local files
+*.tmp
+*.log
+.env
