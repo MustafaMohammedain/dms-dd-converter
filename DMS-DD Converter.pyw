@@ -1388,12 +1388,16 @@ kbd { display: inline-grid; place-items: center; min-width: 22px; height: 20px; 
 /* ---------- top bar: brand, large light counts, two icon buttons ---------- */
 .top { height: 56px; flex: none; display: flex; align-items: center; gap: 4px; padding: 0 14px 0 20px; }
 .brand { display: flex; align-items: center; gap: 10px; flex: none; }
-.mark { width: 26px; height: 26px; flex: none; display: block; }
-.mark .bg { fill: var(--text); }
-.mark .row { fill: var(--ground); fill-opacity: .55; }
-.mark .dot { fill: var(--accent); }
-.brand h1 { margin: 0; font-size: 22px; line-height: 26px; font-weight: 500; letter-spacing: 0; white-space: nowrap; user-select: none; }
-.brand h1 span { color: var(--accent); }
+.mark { width: 28px; height: 28px; flex: none; display: block; }
+.mark .sl { fill: #b6c0cb; }
+.mark .sl-s { stroke: #b6c0cb; }
+.mark .rd { fill: #fa1228; }
+.mark .rd-s { stroke: #fa1228; }
+:root[data-theme="light"] .mark .sl { fill: #94a0b0; }
+:root[data-theme="light"] .mark .sl-s { stroke: #94a0b0; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .mark .sl { fill: #94a0b0; } :root:not([data-theme="dark"]) .mark .sl-s { stroke: #94a0b0; } }
+.brand h1 { margin: 0; font-size: 21px; line-height: 28px; font-weight: 500; letter-spacing: -.01em; white-space: nowrap; user-select: none; }
+.brand h1 span { color: #fa1228; }
 .top .btn.icon { width: 36px; height: 36px; border-radius: 11px; }
 .top .btn.icon svg { width: 18px; height: 18px; }
 .top .sp { flex: 1; }
@@ -1652,6 +1656,19 @@ dialog.help::backdrop { background: var(--scrim); -webkit-backdrop-filter: blur(
 <body>
 <header class="top">
   <div class="brand">
+    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+      <rect class="sl" x="3" y="4" width="38" height="24" rx="6.5"/>
+      <circle cx="12.5" cy="16.5" r="4.3" fill="none" stroke="#ffffff" stroke-width="3"/>
+      <path d="M23.5 11 L21.8 18.2" fill="none" stroke="#ffffff" stroke-width="2.9" stroke-linecap="round"/>
+      <path d="M31 11 L29.3 18.2 M36.2 11 L34.5 18.2" fill="none" stroke="#ffffff" stroke-width="2.9" stroke-linecap="round"/>
+      <rect class="rd" x="29" y="34" width="32" height="26" rx="6.5"/>
+      <circle cx="39.5" cy="51.5" r="3" fill="#ffffff"/>
+      <circle cx="49.5" cy="45" r="4.8" fill="none" stroke="#ffffff" stroke-width="3.2"/>
+      <path class="rd-s" d="M45.5 12 H50 Q55 12 55 17 V27" fill="none" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="rd-s" d="M50 22.5 L55 28 L60 22.5" fill="none" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="sl-s" d="M23 51 H14 Q9 51 9 46 V35.5" fill="none" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="sl-s" d="M4 40 L9 34.5 L14 40" fill="none" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
     <h1 class="logo" aria-label="DMS-DD Converter">D<span>°</span>M<span>′</span>S<span>″</span></h1>
   </div>
   <div class="stats" id="stats"></div>
