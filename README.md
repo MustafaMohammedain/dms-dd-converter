@@ -54,16 +54,59 @@ Preferences and window geometry are stored in `%APPDATA%\DMS_DD_Converter\settin
 | `Ctrl+Shift+C` | Copy converted output table |
 | `Esc` | Close open menus or exit fullscreen map |
 
+## QGIS Plugin
+
+The repository also includes a native **QGIS 3.34+ and QGIS 4.x** plugin (`qgis_plugin/dms_dd_converter`) powered by a pure-Python port of the same exact-arithmetic conversion engine (`core/engine.py`), with zero external dependencies.
+
+- **Dock Panel (recommended for interactive work)**: Open via the **toolbar icon**, **Vector → DMS-DD Converter → Open Dock Panel**, or **View → Panels → DMS-DD Converter**. Docks or floats right beside your QGIS map canvas so you can paste free-form coordinates or open `.csv`, `.txt`, `.tsv`, `.dat`, `.xyz`, `.prn`, `.asc`, and `.xlsx`/`.xlsm` files, inspect warnings/errors, swap lat/lon, copy formatted output (`Table`, `"lat, lon"` pairs, `WKT`, `CSV`), add converted pairs directly as an `EPSG:4326` memory point layer, and zoom the map canvas to them.
+- **Processing Algorithms (for attribute tables, Batch Mode & Graphical Modeler)**:
+  - **Convert Table to DD**: parses two-field or combined coordinate columns in CSV, Excel, or vector tables and appends `lat_dd`, `lon_dd`, `parse_status`, and `parse_note`.
+  - **Plot as Point Layer**: generates an `EPSG:4326` point layer directly from text coordinate fields, skipping and logging rows that fail validation.
+- **How it differs from built-in expressions & Lat Lon Tools**: Unlike `to_dms()` / `to_decimal()` expressions, the plugin parses free-form pasted text and whole mixed-format tables, auto-detects layout, column order, decimal comma, hemisphere columns, and IDs, preserves input resolution automatically, and flags suspect rows (`>= 60` min/sec, out-of-range values, duplicates, and spatial outliers).
+
+### Install & Build the Plugin
+
+```bash
+# Build and strictly validate dist/dms_dd_converter.zip (installable via QGIS "Install from ZIP")
+python tools/build_qgis_plugin.py --strict
+
+# Optional: copy directly into detected local QGIS 3/4 user profile(s)
+python tools/build_qgis_plugin.py --strict --install
+```
+
+### Tests & JS/Python Parity
+
+```bash
+# Refresh expected.json from ENGINE_JS in DMS-DD Converter.pyw
+node tools/dump_js_expected.mjs
+
+# Run pure-Python parity, regex, reader, and packaging tests
+python -B -m unittest tests/test_engine.py tests/test_qgis_plugin.py -v
+
+# Run live headless QGIS Processing & Dock smoke tests
+C:\OSGeo4W\bin\python-qgis.bat -B -m unittest tests/test_qgis_smoke.py -v
+```
+
 ## Project Layout
 
 ```text
 DMS-DD Converter/
-├── DMS-DD Converter.pyw     # Single-file offline desktop app (embedded UI, fonts & world outline)
-├── icon.svg                 # Vector app logo
-├── DMS-DD Converter.ico     # Multi-resolution Windows icon (16–256 px)
+├── DMS-DD Converter.pyw          # Single-file offline desktop app (embedded UI, fonts & world outline)
+├── icon.svg                      # Vector app logo
+├── DMS-DD Converter.ico          # Multi-resolution Windows icon (16–256 px)
+├── qgis_plugin/
+│   └── dms_dd_converter/         # QGIS 3.34+ / 4.x plugin package (pure Python, no external deps)
+├── tests/
+│   ├── corpus/                   # Shared JS/Python parity corpus + expected.json
+│   ├── test_engine.py            # JS/Python parity, regex, and .xlsx reader tests
+│   ├── test_qgis_plugin.py       # Package, metadata, security/Qt6 lint, and ZIP tests
+│   └── test_qgis_smoke.py        # Headless QGIS Processing (CSV & XLSX) and dock smoke tests
+├── tools/
+│   ├── dump_js_expected.mjs      # Generates tests/corpus/expected.json from ENGINE_JS
+│   └── build_qgis_plugin.py      # Validates and builds dist/dms_dd_converter.zip
 ├── README.md
-├── LICENSE                  # MIT License
-└── THIRD-PARTY-NOTICES.md   # Embedded font and map dataset notices
+├── LICENSE                       # MIT License
+└── THIRD-PARTY-NOTICES.md        # Embedded font and map dataset notices
 ```
 
 ## Credits

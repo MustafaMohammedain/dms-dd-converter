@@ -1,0 +1,20 @@
+[general]
+name=DMS-DD Converter
+qgisMinimumVersion=3.34
+qgisMaximumVersion=4.99
+description=Dockable panel and Processing tools to convert pasted or tabular coordinates between DMS, DDM and decimal degrees with exact arithmetic.
+about=Open the DMS-DD Converter Dock Panel (via the toolbar icon, Vector -> DMS-DD Converter, or View -> Panels) to work right beside the QGIS map canvas. Paste coordinates from Excel, reports, or e-mails in any common DMS, DDM, or DD layout—or open CSV, TXT, and XLSX files—and add exact WGS 84 decimal-degree points straight to your map. Detects order, decimal comma, hemisphere columns, and IDs, keeps the input's resolution, and flags suspect rows. Also includes two Processing algorithms for batch runs, attribute tables, and Graphical Models. Unlike the built-in to_dms()/to_decimal() expressions, it parses free-form text and whole mixed-format tables with zero external dependencies.
+version=1.0.0
+author=Mustafa Mohammedain
+email=mustafazadk@gmail.com
+homepage=https://github.com/MustafaMohammedain/dms-dd-converter#readme
+repository=https://github.com/MustafaMohammedain/dms-dd-converter
+tracker=https://github.com/MustafaMohammedain/dms-dd-converter/issues
+license=MIT
+tags=coordinates,dms,decimal degrees,conversion,latitude,longitude,survey,processing,qgis4
+category=Vector
+icon=icon.png
+experimental=False
+deprecated=False
+hasProcessingProvider=yes
+changelog=1.0.0 - First release: paste panel, two Processing algorithms.

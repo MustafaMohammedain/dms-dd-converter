@@ -1,0 +1,11 @@
+Survey Project Export - Block A
+Point_ID	Northing_Lat	Easting_Lon	Ground_Elev_m	Remark
+BH-101	22 07 55.691 N	55 55 38.133 E	104.5	Collar surveyed
+BH-102	22° 08' 12.405" N	55° 56' 03.771" E	106.2	Check point
+
+BH-103	22.138000	55.932000	103.8	DD row
+BH-104	22:08:30.00N	55:56:15.00E	105.0	Colon row
+BH-105	220845.50N	0555630.25E	107.1	Packed row
+BH-105	22 08 45.50 N	55 56 30.25 E	107.1	Duplicate ID & pos
+BH-106	24 08 45.50 N	55 56 30.25 E	110.0	Far outlier
+BH-107	22 65 10.00 N	55 56 10.00 E	108.0	Invalid minutes

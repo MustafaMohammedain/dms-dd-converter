@@ -1695,7 +1695,7 @@ dialog.help::backdrop { background: var(--scrim); -webkit-backdrop-filter: blur(
     <div class="sheet" id="inSheet">
       <div class="cells" aria-hidden="true"><div></div></div>
       <div class="gutter" aria-hidden="true"></div>
-      <textarea id="inp" class="code" spellcheck="false" autocomplete="off" aria-label="Input coordinates" placeholder="Paste coordinates here (Ctrl+V works anywhere in the window),&#10;or drop a CSV, TXT or Excel file on the window.&#10;&#10;Point-01 22° 07' 55.69127&quot; N  55° 55' 38.13306&quot; E&#10;Point-02 22.1453871, 55.9081142"></textarea>
+      <textarea id="inp" class="code" spellcheck="false" autocomplete="off" aria-label="Input coordinates" placeholder="Paste coordinates here (Ctrl+V works anywhere in the window),&#10;or drop a CSV, TXT or Excel file on the window.&#10;&#10;Great Pyramid of Giza, 29° 58' 45.03&quot; N, 31° 08' 03.69&quot; E&#10;Christ the Redeemer, -22.951933, -43.210461"></textarea>
     </div>
     <div class="insp" id="insp" aria-live="off"></div>
     <div class="pane-f one">
@@ -1897,15 +1897,16 @@ const inp = $('#inp'), out = { value: '' }, grid = $('#outGrid'), gridIn = $('#o
 const DEFAULTS = { format: 'auto', ddDp: 'auto', secDp: 'auto', minDp: 'auto', style: 'sym', order: 'latlon', delim: 'match', header: 'match', id: true, source: false, extras: true, decimal: 'auto', idMode: 'auto', inOrder: 'auto', autoCopy: true, theme: 'auto', base: 'outline' };
 let O = Object.assign({}, DEFAULTS);
 let R = null, T = null, srcName = '', openHandle = null, isExample = false;
-const EXAMPLE = `ID, LAT (DMS), LON (DMS)
-Point-01 22° 07' 55.69127" N  55° 55' 38.13306" E
-Point-02 22° 08' 12.40518" N  55° 56' 03.77142" E
-Point-03 22°09'01.2276"N 55°54'47.3301"E
-Point-04 N22 06 48.2210 E55 57 03.8874
-Point-05 22:10:31.77N 55:53:59.12E
-Point-06 22° 06.88124' N  55° 58.11471' E
-Point-07 22.1453871 55.9081142
-Point-08 22° 63' 10.5" N  55° 56' 20.1" E`;
+const EXAMPLE = `Wonder, Latitude, Longitude
+Great Pyramid of Giza, 29° 58' 45.03" N, 31° 08' 03.69" E
+Petra (Al-Khazneh), 30° 19′ 19.63″ N, 35° 27′ 05.40″ E
+Colosseum, 41°53'24.61"N, 12°29'32.16"E
+Taj Mahal, N 27 10 30.00, E 78 02 31.56
+Great Wall (Badaling), 40:21:25.00N, 116:00:25.00E
+Chichen Itza, 20° 40.9770' N, 88° 34.1142' W
+Machu Picchu, 130947.27S, 0723241.85W
+Christ the Redeemer, -22.951933, -43.210461
+Atlantis (bad test), 29° 65' 10.00" N, 31° 08' 00.00" E`;
 
 /* ---------- server ---------- */
 async function api(path, body, raw) {

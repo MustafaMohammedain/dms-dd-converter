@@ -1,0 +1,6 @@
+Station,Lat,HemiLat,Lon,HemiLon,Elev,Notes
+"STN, 01",22° 07' 55.69",N,55° 55' 38.13",E,105.2,"Main ""North"" gate"
+STN-02,22 08 12.40,S,55 56 03.77,W,112.8,Southern ridge
+STN-03,22.132136464,N,55.927259183,E,98.0,
+STN-04,N 22° 06' 48.22",,W 55° 57' 03.88",,120.4,Prefix override
+STN-05,-22.1500,S,-55.9000,W,88.1,Signed with S/W

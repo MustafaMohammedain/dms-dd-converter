@@ -1,0 +1,10 @@
+Wonder, Latitude, Longitude
+Great Pyramid of Giza, 29° 58' 45.03" N, 31° 08' 03.69" E
+Petra (Al-Khazneh), 30° 19′ 19.63″ N, 35° 27′ 05.40″ E
+Colosseum, 41°53'24.61"N, 12°29'32.16"E
+Taj Mahal, N 27 10 30.00, E 78 02 31.56
+Great Wall (Badaling), 40:21:25.00N, 116:00:25.00E
+Chichen Itza, 20° 40.9770' N, 88° 34.1142' W
+Machu Picchu, 130947.27S, 0723241.85W
+Christ the Redeemer, -22.951933, -43.210461
+Atlantis (bad test), 29° 65' 10.00" N, 31° 08' 00.00" E
